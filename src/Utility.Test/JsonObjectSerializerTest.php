@@ -1,11 +1,6 @@
 <?php
 
-$srcDir = dirname(__DIR__);
-require_once("{$srcDir}/config.php");
-require_once("{$srcDir}/Core/Http/Serialization/JsonObjectSerializer.php");
-
-date_default_timezone_set('America/Chicago');
-
+use PHPUnit\Framework\TestCase;
 use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
 
 /**
@@ -13,7 +8,7 @@ use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
  *
  * @author amatiushkin
  */
-class JsonObjectSerializerTest extends PHPUnit_Framework_TestCase
+class JsonObjectSerializerTest extends TestCase
 {
   
     /*public function testSerializer()
@@ -198,10 +193,8 @@ class JsonObjectSerializerTest extends PHPUnit_Framework_TestCase
             "Notes" => null,        // <== This should get filtered out
         ];
 
-        // Make the private method ->removeNullProperties() accessible in this scope
         $jsonSerializer = new JsonObjectSerializer();
         $removeNullPropertiesMethod = new ReflectionMethod($jsonSerializer, 'removeNullProperties');
-        $removeNullPropertiesMethod->setAccessible(true);
 
         // Pass the $customer stub into the ->removeNullProperties() method
         $customerWithNullPropertiesRemoved = $removeNullPropertiesMethod->invoke($jsonSerializer, $customer);

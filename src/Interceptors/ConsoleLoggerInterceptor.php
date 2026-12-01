@@ -3,8 +3,6 @@
 namespace QuickBooksOnline\API\Interceptors;
 
 use Psr\Log\LoggerInterface;
-use Psr\Log\InvalidArgumentException;
-use Psr\Log\LogLevel;
 
 
 class ConsoleLoggerInterceptor implements LoggerInterface
@@ -15,6 +13,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
     const WARNING    = 'WARNING';
     const ERROR      = 'ERROR';
     const CRITICAL   = 'CRITICAL';
+    const ALERT      = 'ALERT';
     const EMERGENCY  = 'EMERGENCY';
 
     private $logFile;
@@ -33,7 +32,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function log($level, $message, array $context = array())
+    public function log($level, $message, array $context = array()): void
     {
         if (isset($context) && !empty($context)) {
             $data = json_encode($context, JSON_UNESCAPED_SLASHES);
@@ -79,7 +78,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function emergency($message, array $context = array())
+    public function emergency($message, array $context = array()): void
     {
        $this->log(self::EMERGENCY, $message, $context);
     }
@@ -94,7 +93,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function alert($message, array $context = array()){
+    public function alert($message, array $context = array()): void {
       $this->log(self::ALERT, $message, $context);
     }
     /**
@@ -107,7 +106,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function critical($message, array $context = array()){
+    public function critical($message, array $context = array()): void {
       $this->log(self::CRITICAL, $message, $context);
     }
     /**
@@ -119,7 +118,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function error($message, array $context = array()){
+    public function error($message, array $context = array()): void {
       $this->log(self::ERROR, $message, $context);
     }
     /**
@@ -133,7 +132,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function warning($message, array $context = array()){
+    public function warning($message, array $context = array()): void {
       $this->log(self::WARNING, $message, $context);
     }
     /**
@@ -144,7 +143,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function notice($message, array $context = array()){
+    public function notice($message, array $context = array()): void {
       $this->log(self::NOTICE, $message, $context);
     }
     /**
@@ -157,7 +156,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function info($message, array $context = array()){
+    public function info($message, array $context = array()): void {
       $this->log(self::INFO, $message, $context);
     }
     /**
@@ -168,7 +167,7 @@ class ConsoleLoggerInterceptor implements LoggerInterface
      *
      * @return void
      */
-    public function debug($message, array $context = array()){
+    public function debug($message, array $context = array()): void {
       $this->log(self::DEBUG, $message, $context);
     }
 }

@@ -80,10 +80,11 @@ class FaultHandler
     private $intuitErrorDetail = "";
 
     /**
-     * Initializes a new instance of the FaultHandler class. Previous Used by PECL OAuth 1.2.3 extension. Not used in PHP SDK > v3.4.0
-     * @param ServiceContext context
-     * @param OAuthException Coming From OAuth 1.2.3 extension
-     * @deprecated
+     * Creates an empty fault handler when called without arguments.
+     * The optional arguments support legacy PECL OAuth 1.2.3 error handling.
+     *
+     * @param ServiceContext|null $context Legacy OAuth service context
+     * @param \OAuthException|null $OAuthException Legacy OAuth exception
      */
     public function __construct($context = null, $OAuthException = null)
     {

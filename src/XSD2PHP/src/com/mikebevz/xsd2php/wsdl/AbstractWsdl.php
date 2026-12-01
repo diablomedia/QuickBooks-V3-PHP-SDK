@@ -1,7 +1,8 @@
 <?php
 namespace com\mikebevz\xsd2php\wsdl;
 
-use com\mikebevz\xsd2php;
+use QuickBooksOnline\API\Core\CoreConstants;
+use QuickBooksOnline\API\XSD2PHP\src\com\mikebevz\xsd2php\Common;
 
 require_once dirname(__FILE__) . '/../Common.php';
 
@@ -54,7 +55,7 @@ abstract class AbstractWsdl
     
     /**
      * Commons class
-     * @var com\mikebevz\xsd2php\Common
+     * @var Common
      */
     protected $common;
     
@@ -180,7 +181,7 @@ abstract class AbstractWsdl
             $this->service = new $this->service();
         }
         
-        $this->common = new xsd2php\Common();
+        $this->common = new Common(CoreConstants::PHP_CLASS_PREFIX);
                 
         $this->refl = new \ReflectionClass($this->service);
         $this->wsdlName = $this->refl->getShortName();

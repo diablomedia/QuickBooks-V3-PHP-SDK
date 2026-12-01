@@ -1,17 +1,12 @@
 <?php
 namespace com\mikebevz\xsd2php;
 
+use com\mikebevz\xsd2php\wsdl\WsdlFactory;
 use QuickBooksOnline\API\Core\CoreConstants;
+use QuickBooksOnline\API\XSD2PHP\src\com\mikebevz\xsd2php\Common;
 
-use com\mikebevz\xsd2php\wsdl;
-
-set_include_path(get_include_path().PATH_SEPARATOR.
-                realpath("../lib/ZF/1.10.7").PATH_SEPARATOR.
-                realpath("../src"));
-
-require_once 'Zend/Soap/Wsdl.php';
-require_once 'com/mikebevz/xsd2php/Common.php';
-require_once 'com/mikebevz/xsd2php/wsdl/WsdlFactory.php';
+require_once __DIR__ . '/Common.php';
+require_once __DIR__ . '/wsdl/WsdlFactory.php';
 
 class Wsdl extends Common
 {
@@ -137,6 +132,7 @@ class Wsdl extends Common
      */
     public function __construct($class = null)
     {
+        parent::__construct(CoreConstants::PHP_CLASS_PREFIX);
         if ($class != null) {
             $this->class = $class;
         }
@@ -182,8 +178,9 @@ class Wsdl extends Common
 
 
 
-        $factory = new wsdl\WsdlFactory($class, wsdl\WsdlFactory::WSDL_1_1);
+        $factory = new WsdlFactory($class ?? $this->class, WsdlFactory::WSDL_1_1);
         $this->wsdl = $factory->getImplementation();
+        $this->wsdl->setLocation($this->getLocation());
         $this->wsdl->debug = true;
         /*
         $this->addTypes();

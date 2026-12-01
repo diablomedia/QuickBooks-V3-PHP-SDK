@@ -219,7 +219,7 @@ class Common
                     $com[1] = $this->parseReturnDocs(trim($com[1]));
                 }
 
-                $commentsOut[trim($com[0])] = trim($com[1]);
+                $commentsOut[trim($com[0])] = is_string($com[1]) ? trim($com[1]) : $com[1];
                 //array_push($commentsOut, array($com[0] => $com[1]));
             }
         }

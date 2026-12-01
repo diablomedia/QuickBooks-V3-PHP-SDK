@@ -144,7 +144,6 @@ class FacadeClassMapper
         'UseTimeEntry' => 'TimeEntryUsedForPaychecksEnum',
         'SpecialItemType' => 'SpecialItemTypeEnum',
         'TaxTypeApplicable' => 'TaxTypeApplicablityEnum',
-        'PostingType' => 'PostingTypeEnum',
         'JournalEntryType' => 'EntityTypeEnum'
        ];
     }

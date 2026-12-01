@@ -1,0 +1,16 @@
+includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 0
+    phpVersion: 80500
+    paths:
+        - bootstrap.php
+        - src
+        - test
+    excludePaths:
+        - src/XSD2PHP/docs
+        - src/XSD2PHP/lib
+        - src/XSD2PHP/test
+        - src/XSD2PHP/website

@@ -15,7 +15,6 @@ $dataService = DataService::Configure([
   'ClientSecret'    => "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
   'accessTokenKey'  => "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
   'refreshTokenKey' => 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-  'QBORealmID'      => "xxxxxxxxxxxxxxxxxxx",
   'QBORealmID'      => "123146096284189",
   'baseUrl'         => "development"
 ]);

@@ -1,17 +1,18 @@
 <?php
 
-require_once('../sdk/config.php');
-
-require_once(PATH_SDK_ROOT . 'Utility/Serialization/XmlObjectSerializer.php');
-
-date_default_timezone_set('America/Chicago');
+use PHPUnit\Framework\TestCase;
+use QuickBooksOnline\API\Core\Http\Serialization\XmlObjectSerializer;
+use QuickBooksOnline\API\Data\IPPBill;
+use QuickBooksOnline\API\Data\IPPLine;
+use QuickBooksOnline\API\Data\IPPLinkedTxn;
+use QuickBooksOnline\API\Data\IPPNameValue;
 
 /**
- * Covers JSON serializer
+ * Covers the XML serializer.
  *
  * @author amatiushkin
  */
-class XmlObjectSerializerTest extends PHPUnit_Framework_TestCase
+class XmlObjectSerializerTest extends TestCase
 {
     public function testDeserializerIPPNameValue()
     {

@@ -4,6 +4,8 @@
   <testsuites>
         <testsuite name="QuickBooks PHP Test Suite">
             <directory suffix=".test.php">test</directory>
+            <file>src/Utility.Test/JsonObjectSerializerTest.php</file>
+            <file>src/Utility.Test/XmlObjectSerializerTest.php</file>
         </testsuite>
     </testsuites>
     <logging>

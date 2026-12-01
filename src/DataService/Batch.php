@@ -53,7 +53,7 @@ class Batch
      * @deprecated
      * @var array batchResponses
      */
-    private $batchResponses;
+    private $batchResponses = array();
 
     /**
      * Intuit batch item responses list.
@@ -127,7 +127,6 @@ class Batch
         $this->isThrowExceptionOnError = $isThrowExceptionOnError;
         $this->responseSerializer = CoreHelper::GetSerializer($this->serviceContext, false);
         $this->batchRequests = array();
-        $this->batchResponses = array();
         $this->intuitBatchItemResponses = array();
     }
 
@@ -186,7 +185,6 @@ class Batch
         $batchItem = new IPPBatchItemRequest();
         $batchItem->Query = $query;
         $batchItem->bId = $id;
-        $batchItem->operationSpecified = true;
         //$batchItem->ItemElementName = ItemChoiceType6::Query;
         $this->batchRequests[] = $batchItem;
     }
@@ -227,7 +225,6 @@ class Batch
          $batchItem->IntuitObject = $entity;
          $batchItem->bId = $id;
          $batchItem->operation = $operation;
-         $batchItem->operationSpecified = true;
          if ($optionsData !== null) {
              $batchItem->optionsData = $optionsData;
          }

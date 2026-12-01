@@ -117,12 +117,13 @@ class BaseCurl{
   }
 
   /**
-   * Close the resource connection to curl
-   * Remove the pointer after closed
+   * Release the active cURL handle.
   */
   public function close()
   {
-      curl_close($this->curl);
+      if (!$this->curl instanceof \CurlHandle) {
+          throw new \TypeError('Cannot close cURL without an active handle.');
+      }
       $this->curl = null;
   }
 }

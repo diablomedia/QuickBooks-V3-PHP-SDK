@@ -6,6 +6,9 @@
 
 use PHPUnit\Framework\TestCase;
 use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
+use QuickBooksOnline\API\Core\HttpClients\SyncRestHandler;
+use QuickBooksOnline\API\Data\IPPCustomer;
+use QuickBooksOnline\API\DataService\Batch;
     use QuickBooksOnline\API\Core\Http\Serialization\SerializationFormat;
     use QuickBooksOnline\API\Core\Http\Serialization\XmlObjectSerializer;
     use QuickBooksOnline\API\Data\IPPPayment;
@@ -18,9 +21,7 @@ use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
 
     date_default_timezone_set('America/Chicago');
     /**
-    * Using hard mock for DataService to run tests under PHP 5.2
-    * For PHP 5.3 one can user ReflectionMethod::setAccessible()
-    *
+    * Exposes protected DataService methods for the tests.
     */
     class DataServiceMock extends DataService {
 
@@ -82,6 +83,40 @@ use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
         {
             $i = new DataServiceMock($this->getFakeContext(SerializationFormat::Xml,SerializationFormat::Xml));
             static::assertEquals("123", $i->getMinorVersion());
+        }
+
+        public function testNewBatchStartsWithNoRequestsOrResponses(): void
+        {
+            $dataService = new DataService($this->getFakeContext(SerializationFormat::Json, SerializationFormat::Json));
+            $batch = $dataService->CreateNewBatch();
+
+            self::assertSame(0, $batch->Count());
+            self::assertSame([], $batch->ReadOnlyCollection());
+            self::assertNull($batch->IntuitBatchResponse('customers'));
+        }
+
+        public function testBatchSendsQueryAndEntityInXml(): void
+        {
+            $context = $this->getFakeContext(SerializationFormat::Xml, SerializationFormat::Xml);
+            $context->IppConfiguration->Logger->CustomLogger = (new QuickBooksOnline\API\Diagnostics\Logger())->CustomLogger;
+            $restHandler = $this->createMock(SyncRestHandler::class);
+            $restHandler->expects(self::once())
+                ->method('sendRequest')
+                ->with(self::anything(), self::callback(static function ($body) {
+                    self::assertStringContainsString('bId="create-customer" operation="create"', $body);
+                    self::assertStringContainsString('<ns0:Customer>', $body);
+                    self::assertStringContainsString('<ns0:Query>SELECT * FROM Customer</ns0:Query>', $body);
+                    self::assertStringNotContainsString('operationSpecified', $body);
+                    return true;
+                }), null, false)
+                ->willReturn([200, '<IntuitResponse/>']);
+
+            $customer = new IPPCustomer();
+            $customer->DisplayName = 'Sample Customer';
+            $batch = new Batch($context, $restHandler, false);
+            $batch->AddEntity($customer, 'create-customer', 'create');
+            $batch->AddQuery('SELECT * FROM Customer', 'customers');
+            $batch->ExecuteWithRequestID('batch-test');
         }
 
 
@@ -187,7 +222,7 @@ use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
         public function testAdd_TaxService()
         {
             $i           = new IPPTaxService();
-            $dataService = $this->createDataServiceMockWithRestAndSerialization('JsonObjectSerializer', "{\"TaxCode\":{}}");
+            $dataService = $this->createDataServiceMockWithRestAndSerialization("{\"TaxCode\":{}}");
             static::assertEquals('{"TaxService":{"TaxCode":{}}}', $dataService->Add($i));
         }
 
@@ -214,7 +249,7 @@ use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
         public function testVoidPayment()
         {
             $i           = new IPPPayment();
-            $dataService = $this->createDataServiceMockWithRestAndSerialization('JsonObjectSerializer', "{\"Payment\":{\"SyncToken\":\"2\", \"Id\": \"33\"}}");
+            $dataService = $this->createDataServiceMockWithRestAndSerialization("{\"Payment\":{\"SyncToken\":\"2\", \"Id\": \"33\"}}");
             $result = json_decode($dataService->Void($i));
 
             static::assertNotNull($result->Payment);
@@ -397,15 +432,15 @@ use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
             return '{"SalesReceipt":{"domain":"QBO","sparse":false,"Id":"27089","SyncToken":"0","MetaData":{"CreateTime":"2015-06-23T16:43:27-07:00","LastUpdatedTime":"2015-06-24T16:17:29-07:00"},"CustomField":[],"DocNumber":"4715","TxnDate":"2015-06-23","CurrencyRef":{"value":"USD","name":"United States Dollar"},"ExchangeRate":1,"Line":[{"Id":"1","LineNum":1,"Description":"some line item","Amount":7.50,"DetailType":"SalesItemLineDetail","SalesItemLineDetail":{"ItemRef":{"value":"2243","name":"updatedName2ee55"},"TaxCodeRef":{"value":"NON"}}},{"Id":"2","LineNum":2,"Description":"some line item","Amount":7.50,"DetailType":"SalesItemLineDetail","SalesItemLineDetail":{"ItemRef":{"value":"2243","name":"updatedName2ee55"},"TaxCodeRef":{"value":"NON"}}},{"Amount":15.00,"DetailType":"SubTotalLineDetail","SubTotalLineDetail":{}}],"TxnTaxDetail":{"TotalTax":0},"CustomerRef":{"value":"5935","name":"$%^(&"},"TotalAmt":15.00,"HomeTotalAmt":15.00,"ApplyTaxAfterDiscount":false,"PrintStatus":"NeedToPrint","EmailStatus":"EmailSent","BillEmail":{"Address":"fakeadr@test.com"},"Balance":0,"DepositToAccountRef":{"value":"4","name":"Undeposited Funds"},"DeliveryInfo":{"DeliveryType":"Email","DeliveryTime":"2015-06-24T16:17:29-07:00"}},"time":"2015-06-24T16:17:28.635-07:00"}';
         }
 
-        private function createDataServiceMockWithRestAndSerialization($serializerMockClassName, $httpResponse)
+        private function createDataServiceMockWithRestAndSerialization($httpResponse)
         {
             $i = new IPPTaxService();
             $dataService = $this->createDataServiceMockWithRestHandler(
                 $this->createRestHandlerMock(static::returnValue([200, $httpResponse])),
-                ['getResponseSerializer', 'sendRequest']
+                ['getResponseSerializer']
             );
-            $serializerMock = $this->getMockBuilder($serializerMockClassName)
-                ->setMethods(['Deserialize'])
+            $serializerMock = $this->getMockBuilder(JsonObjectSerializer::class)
+                ->onlyMethods(['Deserialize'])
                 ->getMock();
             $serializerMock->method('Deserialize')->will(static::returnArgument(0));
             $dataService->method('getResponseSerializer')->will(static::returnValue($serializerMock));
@@ -423,29 +458,15 @@ use QuickBooksOnline\API\Core\Http\Serialization\JsonObjectSerializer;
         {
             return $this->getMockBuilder('QuickBooksOnline\API\DataService\DataService')
                 ->setConstructorArgs(array($this->getFakeContext($format,$format), null))
-                ->setMethods($methods)
+                ->onlyMethods($methods)
                 ->getMock();
-        }
-
-        private function invokeRestHandlerViaDownloadPDF($attribute, $expected)
-        {
-            $entity     = new IPPSalesReceipt();
-            $entity->Id = 123;
-            $restMock   = $this->getMockBuilder('SyncRestHandler')->disableOriginalConstructor()->getMock();
-
-            $restMock->expects(static::once())->method('GetResponse')->with(
-                static::attributeEqualTo($attribute,$expected),
-                static::isNull(),
-                static::isNull()
-            );
-            $this->createDataServiceMockWithRestHandler($restMock)->DownloadPDF($entity);
         }
 
         private function createRestHandlerMock($restHandlerValue)
         {
             $restMock = $this->getMockBuilder('QuickBooksOnline\API\Core\HttpClients\SyncRestHandler')
                             ->disableOriginalConstructor()
-                            ->setMethods(['sendRequest'])
+                            ->onlyMethods(['sendRequest'])
                             ->getMock();
             $restMock->method('sendRequest')->will($restHandlerValue);
             return $restMock;

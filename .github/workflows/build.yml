@@ -35,7 +35,7 @@ jobs:
           update: true
         with:
           php-version: ${{ matrix.php-version }}
-          extensions: curl, dom, mbstring, simplexml, xml, xmlwriter
+          extensions: curl, dom, mbstring, simplexml, soap, xml, xmlwriter
           coverage: none
           tools: composer:2.11
 
@@ -47,3 +47,7 @@ jobs:
 
       - name: Run tests
         run: vendor/bin/phpunit --configuration phpunit.xml
+
+      - name: Run PHPStan
+        if: matrix.php-version == '8.5'
+        run: composer phpstan

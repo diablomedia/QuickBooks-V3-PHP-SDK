@@ -74,7 +74,7 @@ class Wsdl_1_1 extends AbstractWsdl implements IWsdl
         $port->setAttribute('binding', $this->targetNsPrefix.":".$this->wsdlName.$this->bindingNameSuffix);
         
         $soapAddress =  $this->dom->createElement('soap:address');
-        $soapAddress->setAttribute('location', $this->getLocation());
+        $soapAddress->setAttribute('location', (string) $this->getLocation());
         $port->appendChild($soapAddress);
         
         $this->wsService->appendChild($port);
@@ -99,21 +99,22 @@ class Wsdl_1_1 extends AbstractWsdl implements IWsdl
             $elements = array();
             $input = false;
             $output = false;
-            if (count($data['params']) == 1) {
-                $type = $this->common->phpTypeToSoap($data['params'][0]['type']);
+            $params = $data['params'] ?? [];
+            if (count($params) == 1) {
+                $type = $this->common->phpTypeToSoap($params[0]['type']);
                 $els = array();
                 if ($type === false) {
-                    $type = $this->getTypeName($data['params'][0]['type']);
+                    $type = $this->getTypeName($params[0]['type']);
                     $els [] = $this->createRefElement($type);
                 } else {
-                    $els [] = $this->createSimpleElement(ucfirst($data['params'][0]['name']), $data['params'][0]['type']);
+                    $els [] = $this->createSimpleElement(ucfirst($params[0]['name']), $params[0]['type']);
                 }
                 $elements[] = $this->createElementWithComplexType(ucfirst($methodName), $els);
                 $this->addMessage(ucfirst($methodName), $this->targetNsPrefix.":".ucfirst($methodName));
                 $input = true;
-            } elseif ($data['params'] > 1) {
+            } elseif (count($params) > 1) {
                 $els = array();
-                foreach ($data['params'] as $input) {
+                foreach ($params as $input) {
                     $type = $this->common->phpTypeToSoap($input['type']);
                     if ($type === false) {
                         $type = $this->getTypeName($input['type']);
@@ -135,7 +136,7 @@ class Wsdl_1_1 extends AbstractWsdl implements IWsdl
                     $elements [] = $this->createSimpleElement(ucfirst($methodName)."Response", $type);
                 }
                 //$messages[] = $this->targetNsPrefix.":".ucfirst($methodName)."Response";
-                $this->addMessage(ucfirst($methodName)."Response", $this->targetNsPrefix.":".ucfirst($methodName));
+                $this->addMessage(ucfirst($methodName)."Response", $this->targetNsPrefix.":".ucfirst($methodName)."Response");
                 $output = true;
             }
             
@@ -238,13 +239,13 @@ class Wsdl_1_1 extends AbstractWsdl implements IWsdl
         if ($input === true) {
             $input = $this->dom->createElement('wsdl:input');
             $input->setAttribute('message', $this->targetNsPrefix.":".$operation);
+            $el->appendChild($input);
         }
         if ($output === true) {
             $output = $this->dom->createElement('wsdl:output');
             $output->setAttribute('message', $this->targetNsPrefix.":". $operation."Response");
+            $el->appendChild($output);
         }
-        $el->appendChild($input);
-        $el->appendChild($output);
         
         $this->wsPortType->appendChild($el);
     }

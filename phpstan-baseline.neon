@@ -1,0 +1,190 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method QuickBooksOnline\\API\\Core\\Http\\Serialization\\IEntitySerializer\:\:Deserialize\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/Core/Http/Serialization/IEntitySerializer.php
+
+		-
+			message: '#^Method QuickBooksOnline\\API\\Core\\Http\\Serialization\\IEntitySerializer\:\:Serialize\(\) should return object but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/Core/Http/Serialization/IEntitySerializer.php
+
+		-
+			message: '#^Access to deprecated property \$context of class QuickBooksOnline\\API\\Core\\HttpClients\\FaultHandler\.$#'
+			identifier: property.deprecated
+			count: 1
+			path: src/Core/HttpClients/FaultHandler.php
+
+		-
+			message: '#^Call to deprecated method generateErrorFromOAuthMsg\(\) of class QuickBooksOnline\\API\\Core\\HttpClients\\FaultHandler\.$#'
+			identifier: method.deprecated
+			count: 1
+			path: src/Core/HttpClients/FaultHandler.php
+
+		-
+			message: '#^Method QuickBooksOnline\\API\\Core\\OAuth\\OAuth2\\OAuth2LoginHelper\:\:setLogForOAuthCalls\(\) should return \$this\(QuickBooksOnline\\API\\Core\\OAuth\\OAuth2\\OAuth2LoginHelper\) but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: src/Core/OAuth/OAuth2/OAuth2LoginHelper.php
+
+		-
+			message: '#^Method QuickBooksOnline\\API\\DataService\\DataService\:\:FindById\(\) should return QuickBooksOnline\\API\\Data\\IPPIntuitEntity but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/DataService/DataService.php
+
+		-
+			message: '#^Undefined variable\: \$entityList$#'
+			identifier: variable.undefined
+			count: 1
+			path: src/DataService/DataService.php
+
+		-
+			message: '#^Undefined variable\: \$maxResults$#'
+			identifier: variable.undefined
+			count: 1
+			path: src/DataService/DataService.php
+
+		-
+			message: '#^Undefined variable\: \$startPosition$#'
+			identifier: variable.undefined
+			count: 1
+			path: src/DataService/DataService.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: src/Utility/DomainEntityBuilder.php
+
+		-
+			message: '#^Access to an undefined property QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Common\:\:\$rootTagName\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Common.php
+
+		-
+			message: '#^Instantiated class QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\RuntimeException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Common.php
+
+		-
+			message: '#^Class QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Xsd2Php constructor invoked with 1 parameter, 2\-3 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/LegkoXML.php
+
+		-
+			message: '#^Access to an undefined property QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Php2Xml\:\:\$rootNsName\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Php2Xml.php
+
+		-
+			message: '#^Call to an undefined static method SoapServer\:\:SoapServer\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/SoapServer.php
+
+		-
+			message: '#^Class QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Bind constructor invoked with 0 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/SoapServer.php
+
+		-
+			message: '#^Class QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Common constructor invoked with 0 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/SoapServer.php
+
+		-
+			message: '#^Class QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Php2Xml constructor invoked with 0 parameters, 1\-2 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/SoapServer.php
+
+		-
+			message: '#^Instantiated class QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\RuntimeException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/SoapServer.php
+
+		-
+			message: '#^Instantiated class com\\mikebevz\\xsd2php\\RuntimeException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Wsdl.php
+
+		-
+			message: '#^Method com\\mikebevz\\xsd2php\\Wsdl\:\:addType\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Wsdl.php
+
+		-
+			message: '#^Result of method com\\mikebevz\\xsd2php\\Wsdl\:\:getBindingName\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Wsdl.php
+
+		-
+			message: '#^Method QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Xsd2Php\:\:getTargetNS\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Xsd2Php.php
+
+		-
+			message: '#^Result of method QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Xsd2Php\:\:loadImports\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Xsd2Php.php
+
+		-
+			message: '#^Result of method QuickBooksOnline\\API\\XSD2PHP\\src\\com\\mikebevz\\xsd2php\\Xsd2Php\:\:loadIncludes\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 2
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/Xsd2Php.php
+
+		-
+			message: '#^Access to an undefined property com\\mikebevz\\xsd2php\\wsdl\\AbstractWsdl\:\:\$namespaces\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/wsdl/AbstractWsdl.php
+
+		-
+			message: '#^Call to an undefined method com\\mikebevz\\xsd2php\\wsdl\\AbstractWsdl\:\:prepare\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/XSD2PHP/src/com/mikebevz/xsd2php/wsdl/AbstractWsdl.php
+
+		-
+			message: '#^Instantiated class Zend_Console_Getopt not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/XSD2PHP/src/tools/legko.php
+
+		-
+			message: '#^Instantiated class com\\mikebevz\\xsd2php\\LegkoXML not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/XSD2PHP/src/tools/legko.php
+
+		-
+			message: '#^Path in require_once\(\) "Zend/Console/Getopt\.php" is not a file or it does not exist\.$#'
+			identifier: requireOnce.fileNotFound
+			count: 1
+			path: src/XSD2PHP/src/tools/legko.php
+
+		-
+			message: '''
+				#^Call to deprecated method getLastError\(\) of class QuickBooksOnline\\API\\Core\\OAuth\\OAuth2\\OAuth2LoginHelper\:
+				Right now, if any OAuth token failed, an exception will be thrown$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: test/Core/OAuth/OAuth2/OAuth2LoginHelperTest.php
