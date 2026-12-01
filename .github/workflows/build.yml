@@ -15,13 +15,14 @@ concurrency:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php-version }}
+    name: PHP ${{ matrix.php-version }} / ${{ matrix.dependencies }} dependencies
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         php-version: ['8.2', '8.3', '8.4', '8.5', '8.6']
+        dependencies: [locked, lowest]
 
     steps:
       - name: Checkout
@@ -42,12 +43,17 @@ jobs:
       - name: Validate Composer configuration
         run: composer validate --strict
 
-      - name: Install dependencies
+      - name: Install locked dependencies
+        if: matrix.dependencies == 'locked'
         run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Install lowest compatible dependencies
+        if: matrix.dependencies == 'lowest'
+        run: composer update --prefer-lowest --prefer-stable --no-interaction --prefer-dist --no-progress
 
       - name: Run tests
         run: vendor/bin/phpunit --configuration phpunit.xml
 
       - name: Run PHPStan
-        if: matrix.php-version == '8.5'
+        if: matrix.php-version == '8.5' && matrix.dependencies == 'locked'
         run: composer phpstan
