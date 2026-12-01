@@ -48,13 +48,26 @@ class OAuth2LoginHelperTest extends TestCase {
         static::assertFalse($oauth2LoginHelper->getLastError());
     }
 
-    public function testValidateIDToken() {
-        $clientId = 'clientId';
-        $clientSecret = 'secret';
-        $oauth2LoginHelper = new OAuth2LoginHelper($clientId, $clientSecret);
+    /** @dataProvider malformedIdTokens */
+    public function testValidateIDTokenRejectsMalformedTokensWithoutOutput($idToken): void
+    {
+        $oauth2LoginHelper = new OAuth2LoginHelper('clientId', 'secret');
 
-        // TODO: add additional cases to test TRUE path
-        static::assertFalse($oauth2LoginHelper->validateIDToken('a.a.a'));
+        $this->expectOutputString('');
+        self::assertFalse($oauth2LoginHelper->validateIDToken($idToken));
+    }
+
+    public static function malformedIdTokens(): array
+    {
+        return [
+            'invalid JSON payload' => ['a.a.a'],
+            'missing token segments' => ['a'],
+            'missing claims' => ['header.' . base64_encode('{}') . '.signature'],
+            'non-array audience' => ['header.' . base64_encode('{"aud":"clientId"}') . '.signature'],
+            'empty audience' => ['header.' . base64_encode('{"aud":[]}') . '.signature'],
+            'non-string issuer' => ['header.' . base64_encode('{"aud":["clientId"],"iss":[]}') . '.signature'],
+            'non-string token' => [null],
+        ];
     }
 
     /**

@@ -416,28 +416,30 @@ class OAuth2LoginHelper
     /**
      * Validate the ID token
      */
-    public function validateIDToken($idToken){
-        try{
-          $info = explode(".", $idToken);
-          $id_token_header_raw = $info[0];
-          $id_token_payload_raw = $info[1];
-          $id_token_signature_raw = $info[2];
-
-          $id_token_header_json = json_decode(base64_decode($id_token_header_raw), true);
-          $id_token_payload_json = json_decode(base64_decode($id_token_payload_raw), true);
-
-          if(strcmp($this->getClientID(), $id_token_payload_json['aud'][0]) != 0){
+    public function validateIDToken($idToken)
+    {
+        if (!is_string($idToken)) {
             return false;
-          }
-
-          if(strcmp("https://oauth.platform.intuit.com/op/v1", $id_token_payload_json['iss']) != 0){
-            return false;
-          }
-        }catch(\Exception $e){
-          echo $e->getMessage();
-          return false;
         }
-        return true;
+
+        $segments = explode('.', $idToken);
+        if (count($segments) !== 3 || in_array('', $segments, true)) {
+            return false;
+        }
+
+        $claims = json_decode(base64_decode($segments[1]), true);
+        $audiences = is_array($claims) ? ($claims['aud'] ?? null) : null;
+        if (!is_array($audiences) || !is_string($audiences[0] ?? null)
+            || ($claims['iss'] ?? null) !== 'https://oauth.platform.intuit.com/op/v1') {
+            return false;
+        }
+
+        try {
+            return $this->getClientID() === $audiences[0];
+        } catch (\Exception $e) {
+            echo $e->getMessage();
+            return false;
+        }
     }
 
     /**
