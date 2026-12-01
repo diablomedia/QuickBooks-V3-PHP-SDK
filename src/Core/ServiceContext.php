@@ -110,8 +110,6 @@ class ServiceContext
 
         $this->isCreateMethod = false;
         $this->baseserviceURL = $this->getBaseURL();
-
-        return $this;
     }
 
     public static function ConfigureFromLocalFile($filePath)
